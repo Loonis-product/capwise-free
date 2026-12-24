@@ -1,0 +1,267 @@
+/* Colors, roles and tokens. Your own values go in src/styles/brand.css */
+:root {
+  --color-paper: #f8f8f7;
+  --color-linen: #efefeb;
+  --color-mist-line: #e4e4e2;
+  --color-stone: #d6d6d2;
+  --color-white: #ffffff;
+  --color-graphite: #1a1a1a;
+  --color-night: #161616;
+  --color-slate: #5c5c59;
+  --color-ash: #6b6b6b;
+  --color-pebble: #9a9a95;
+  --color-fog: #b5b5b0;
+  --color-ember: #d9692f;
+  --color-deep-ember: #b4531f;
+  --color-ember-wash: #f6e6dc;
+  --color-growth-green: #8fb996;
+  --color-venture-gold: #e9c46a;
+  --color-credit-blue: #9db7ff;
+  --color-real-assets-coral: #e07a5f;
+  --color-jet: #000000;
+  --color-lilac-mist: #ede8fa;
+  --color-lilac: #ccc4e5;
+  --color-violet-shade: #4d4080;
+  --color-error-red: #d64545;
+}
+:root {
+  --role-ink: var(--color-graphite);
+  --role-page: var(--color-paper);
+  --role-surface: var(--color-linen);
+  --role-accent: var(--color-ember);
+  --role-accent-deep: var(--color-deep-ember);
+  --role-line: var(--color-mist-line);
+  --role-on-photo: var(--color-white);
+  --role-overlay: var(--color-night);
+  --role-raised: var(--color-white);
+  --role-line-strong: var(--color-stone);
+  --role-ink-soft: var(--color-slate);
+  --role-ink-muted: var(--color-ash);
+  --role-ink-deep: var(--color-night);
+  --role-ink-faint: var(--color-pebble);
+  --role-ink-ghost: var(--color-fog);
+  --role-accent-soft: var(--color-ember-wash);
+}
+.theme-dark {
+  color-scheme: dark;
+  --role-ink: #f8f8f7;
+  --role-page: #1a1a1a;
+  --role-surface: #242424;
+  --role-accent: #e58556;
+  --role-accent-deep: #efa47e;
+  --role-line: #333333;
+  --role-on-photo: #ffffff;
+  --role-overlay: #161616;
+  --role-raised: #222222;
+  --role-line-strong: #444444;
+  --role-ink-soft: #c8c8c4;
+  --role-ink-muted: #a6a6a2;
+  --role-ink-deep: #ffffff;
+  --role-ink-faint: #7c7c79;
+  --role-ink-ghost: #595957;
+  --role-accent-soft: #3b2a20;
+}
+:root,
+.theme-dark {
+  --tone-raised-74-ink-muted: color-mix(in srgb, var(--role-raised) 74%, var(--role-ink-muted));
+  --tone-raised-61-ink-muted: color-mix(in srgb, var(--role-raised) 61%, var(--role-ink-muted));
+  --tone-ink-92-ink-muted: color-mix(in srgb, var(--role-ink) 92%, var(--role-ink-muted));
+  --tone-ink-74-ink-muted: color-mix(in srgb, var(--role-ink) 74%, var(--role-ink-muted));
+  --tone-raised-58-ink-muted: color-mix(in srgb, var(--role-raised) 58%, var(--role-ink-muted));
+  --tone-ink-muted-78-raised: color-mix(in srgb, var(--role-ink-muted) 78%, var(--role-raised));
+  --tone-page-a235: rgb(from var(--role-page) r g b / calc(235 / 255));
+  --tone-page-a140: rgb(from var(--role-page) r g b / calc(140 / 255));
+  --tone-raised-a140: rgb(from var(--role-raised) r g b / calc(140 / 255));
+  --tone-line-93-lilac: color-mix(in srgb, var(--role-line) 93%, var(--color-lilac));
+  --tone-raised-87-ink-muted: color-mix(in srgb, var(--role-raised) 87%, var(--role-ink-muted));
+  --tone-jet-a15: rgb(from var(--color-jet) r g b / calc(15 / 255));
+  --tone-raised-a179: rgb(from var(--role-raised) r g b / calc(179 / 255));
+  --tone-violet-shade-a46: rgb(from var(--color-violet-shade) r g b / calc(46 / 255));
+  --tone-jet-a31: rgb(from var(--color-jet) r g b / calc(31 / 255));
+  --tone-ink-a18: rgb(from var(--role-ink) r g b / calc(18 / 255));
+  --tone-overlay-92: color-mix(in srgb, var(--role-overlay) 92%, transparent);
+  --tone-on-photo-a41: rgb(from var(--role-on-photo) r g b / calc(41 / 255));
+  --tone-on-photo-a71: rgb(from var(--role-on-photo) r g b / calc(71 / 255));
+  --tone-on-photo-60: rgb(from var(--role-on-photo) r g b / 60%);
+  --tone-on-photo-88: rgb(from var(--role-on-photo) r g b / 88%);
+  --tone-overlay-66: rgb(from var(--role-overlay) r g b / 66%);
+  --tone-overlay-40: rgb(from var(--role-overlay) r g b / 40%);
+}
+.glass-card_component,
+.section_dark {
+  --role-page: var(--color-paper);
+  --role-raised: var(--role-on-photo);
+  --tone-page-a235: rgb(from var(--role-page) r g b / calc(235 / 255));
+  --tone-page-a140: rgb(from var(--role-page) r g b / calc(140 / 255));
+  --button-primary-text: var(--role-raised-outer);
+}
+:root,
+.theme-dark {
+  --role-raised-outer: var(--role-raised);
+}
+:root,
+.theme-dark {
+  --role-page-outer: var(--role-page);
+}
+.glass-card_component :is(input, select, textarea),
+.section_dark :is(input, select, textarea) {
+  --role-page: var(--role-page-outer);
+  --role-raised: var(--role-raised-outer);
+}
+:root {
+  --font-heading: Geist, sans-serif;
+  --font-body: Geist, sans-serif;
+  --font-label: "Geist Mono", monospace;
+}
+:root {
+  --scale-headings: 1;
+  --scale-body: 1;
+  --scale-labels: 1;
+  --size-h1: 3.25rem;
+  --size-h2: 2.25rem;
+  --size-h3: 1.75rem;
+  --size-h4: 1.375rem;
+  --size-h5: 1.125rem;
+  --size-h6: .9375rem;
+  --size-display: 4rem;
+  --size-body-medium: .875rem;
+  --size-fixed-44-8: 2.8rem;
+  --size-fixed-13: .8125rem;
+  --size-body-large: 1rem;
+  --size-body-tiny: .75rem;
+  --size-fixed-20: 1.25rem;
+  --size-body-small: .8125rem;
+  --size-fixed-40: 2.5rem;
+  --size-fixed-18: 1.125rem;
+  --size-badge: .6875rem;
+  --size-16: 16px;
+  --size-2-5rem: 2.5rem;
+  --leading-body-medium: 150%;
+  --leading-h1: 106%;
+  --leading-h2: 118%;
+  --leading-h3: 120%;
+  --leading-h4: 130%;
+  --leading-h5: 135%;
+  --leading-h6: 145%;
+  --leading-ratio-175: 1.75;
+  --leading-body-large: 150%;
+  --leading-body-tiny: 150%;
+  --leading-badge: 130%;
+  --leading-percent-150: 150%;
+  --leading-button-small: 155%;
+  --leading-body-small: 150%;
+  --leading-display: 104%;
+  --leading-ratio-130: 1.3;
+  --leading-ratio-100: 1;
+  --tracking-tight-1: -.01em;
+  --tracking-tight-0-5: -.005em;
+  --tracking-tight-2: -.02em;
+  --tracking-tight-1-5: -.015em;
+  --tracking-none: 0em;
+  --tracking-wide-8: .08em;
+  --tracking-tight-3: -.03em;
+  --tracking-tight-2-5: -.025em;
+  --tracking-tight-4: -.04em;
+  --tracking-tight-0-27-px: -.27px;
+}
+:root {
+  --container-width: 1040px;
+  --section-spacing: 1;
+  --spacing-1: 1px;
+  --spacing-2: 2px;
+  --spacing-4: 4px;
+  --spacing-5: 5px;
+  --spacing-6: 6px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-14: 14px;
+  --spacing-15: 15px;
+  --spacing-16: 16px;
+  --spacing-18: 18px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-26: 26px;
+  --spacing-28: 28px;
+  --spacing-32: 32px;
+  --spacing-36: 36px;
+  --spacing-40: 40px;
+  --spacing-42: 42px;
+  --spacing-48: 48px;
+  --spacing-56: 56px;
+  --spacing-60: 60px;
+  --spacing-64: 64px;
+  --spacing-72: 72px;
+  --spacing-80: 80px;
+  --spacing-96: 96px;
+  --spacing-112: 112px;
+  --spacing-120: 120px;
+  --spacing-140: 140px;
+  --spacing-160: 160px;
+  --spacing-200: 200px;
+  --spacing-1-5rem: 1.5rem;
+  --spacing-1-25rem: 1.25rem;
+  --spacing-0-5rem: .5rem;
+  --spacing-1rem: 1rem;
+}
+@media screen and (max-width: 991px) {
+  :root {
+    --size-h1: 2.75rem;
+    --size-h2: 2rem;
+    --size-h3: 1.625rem;
+    --size-h4: 1.25rem;
+    --size-display: 3.5rem;
+  }
+}
+@media screen and (max-width: 767px) {
+  :root {
+    --size-h1: 2.5rem;
+    --size-h2: 1.875rem;
+    --size-h3: 1.5rem;
+    --size-h4: 1.25rem;
+    --size-display: 2.75rem;
+  }
+}
+@media screen and (max-width: 479px) {
+  :root {
+    --size-h1: 2.25rem;
+    --size-h2: 1.75rem;
+    --size-h3: 1.375rem;
+    --size-h4: 1.125rem;
+    --size-display: 2.5rem;
+  }
+}
+:root {
+  --radius-card: 24px;
+  --radius-button: 8px;
+  --radius-round: 999px;
+  --radius-1: calc(var(--radius-card) * 1 / 24);
+  --radius-4: calc(var(--radius-card) * 4 / 24);
+  --radius-8: calc(var(--radius-card) * 8 / 24);
+  --radius-12: calc(var(--radius-card) * 12 / 24);
+  --radius-16: calc(var(--radius-card) * 16 / 24);
+  --radius-20: calc(var(--radius-card) * 20 / 24);
+  --radius-32: calc(var(--radius-card) * 32 / 24);
+}
+:root,
+.theme-dark {
+  --button-primary-bg: var(--role-ink);
+  --button-primary-text: var(--role-raised);
+  --button-primary-bg-hover: var(--role-ink-soft);
+}
+:root,
+.theme-dark {
+  --shadow-1: 0 0 3px 1px var(--role-accent);
+  --shadow-2: 0 24px 48px var(--tone-jet-a15);
+  --shadow-5: inset -4px -6px 14px var(--tone-raised-a179), 0 14px 28px -6px var(--tone-violet-shade-a46);
+  --shadow-6: 0 16px 32px -8px var(--tone-jet-a31);
+  --shadow-7: inset -6px -8px 18px var(--tone-raised-a140);
+  --focus-ring: var(--role-accent);
+}
+:root {
+  --motion-fast: .2s;
+  --motion-base: .3s;
+  --motion-medium: .4s;
+  --motion-slow: .6s;
+  --ease-1: cubic-bezier(.22,.61,.36,1);
+}

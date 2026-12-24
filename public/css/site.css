@@ -1,0 +1,54 @@
+/* Small additions */
+:where(img[width][height]){height:auto}
+:where(img[data-lx-autosize]){width:auto;height:auto}
+html.lx-motion [animate="fade-up"],
+html.lx-motion [animate="heading-reveal"],
+html.lx-motion [animate="stagger"],
+html.lx-motion [animate="image-reveal"],
+html.lx-motion [animate="rule-draw"],
+html.lx-motion [animate="bar-grow"],
+html.lx-motion [animate="bar-segments"] { opacity: 0; }
+html:not(.lx-ix) [class*="_card"] img { transition: transform var(--motion-slow) var(--ease-1); }
+html:not(.lx-ix) [class*="_card"]:hover img:not([class*="icon"]) { transform: scale(1.04); }
+.lx-lightbox { position: fixed; inset: 0; z-index: 9999; background: var(--tone-overlay-92); display: flex; align-items: center; justify-content: center; }
+.lx-lightbox img { max-width: 86vw; max-height: 86vh; object-fit: contain; border-radius: var(--radius-8); }
+.lx-lightbox button { position: absolute; background: none; border: 0; color: var(--role-raised); font-size: calc(var(--size-2-5rem) * var(--scale-headings)); cursor: pointer; padding: var(--spacing-1rem); line-height: var(--leading-ratio-100); }
+.lx-lb-close { top: 1rem; right: 1rem; }
+.lx-lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+.lx-lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+.w-tab-pane { display: none; }
+.w-tab-pane.w--tab-active { display: block; }
+/* quieter text on the pages of the free version */
+.free-muted { color: var(--role-ink-muted); }
+/* the header stays on top: the pages without a hero start below it */
+main > .ft-top:first-child { padding-top: 7.5rem; }
+.page-wrapper { min-height: 100vh; }
+/* the free version card in the Pages menu */
+.nav_free { display: flex; flex: 1 0 210px; flex-direction: column; align-items: flex-start; padding: 1.125rem; border-radius: 1rem; background: var(--role-page); }
+.nav_free-title { color: var(--role-ink); font-size: 1rem; font-weight: 500; line-height: 1.35; }
+.nav_free-text { margin: 0.5rem 0 1.25rem; color: var(--role-ink-muted); font-size: 0.8125rem; line-height: 1.55; }
+.nav_free .button { margin-top: auto; }
+@media (max-width: 991px) { .nav_free { flex: 0 0 100%; } }
+/* on a tablet the last pictures stood on the headline: they move to the corners */
+@media (min-width: 768px) and (max-width: 991px) {
+  .h1-cta_comp { padding-top: 9rem; padding-bottom: 9rem; }
+  .h1-cta_t2 { top: auto; bottom: 0; width: 8rem; height: 8rem; }
+  .h1-cta_t3 { width: 8rem; height: 8rem; }
+}
+/* dark letters on the small orange marks: the orange ones were too pale */
+.ft-page_name em, .nav_cms { --role-accent-deep: var(--role-ink); }
+/* the names of the other reviews were too pale to read */
+.h1-test_link:not(.w--current) { opacity: 0.65; }
+/* the email field shows where the keyboard is */
+.cw-footer_input:focus-visible { outline: 0.125rem solid var(--focus-ring); outline-offset: 0.125rem; }
+/* parts that wait for their reveal stay transparent, but the Tab key and screen readers reach them */
+main [style*="visibility: hidden"]:not(.faq-item_answer) { visibility: visible !important; }
+/* the Strategies menu with fewer strategies */
+@media (min-width: 992px) {
+  .nav_strat-list:has(> :last-child:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav_strat-list:has(> :last-child:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* no portrait yet: <div class="h1-team_photo no-photo">AB</div> */
+.h1-team_photo.no-photo { display: flex; align-items: center; justify-content: center; background: var(--role-surface); color: var(--role-ink); font-family: var(--font-heading); font-size: 1.5rem; }
+/* the company name as text, when there is no logo yet: <div class="name-logo">Name</div> */
+.name-logo { color: var(--role-ink); font-family: var(--font-heading); font-size: 1.25rem; font-weight: 500; line-height: 24px; letter-spacing: -0.02em; white-space: nowrap; }
